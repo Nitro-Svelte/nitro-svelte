@@ -14,13 +14,15 @@
 		onclick?: (e: MouseEvent) => void,
 		wrap?: boolean,
 		shrink?: boolean,
+		absolute?: boolean,
+		relative?: boolean,
 		inline?: boolean,
 		grow?: boolean,
 		class?: ClassValue,
 		pointer?: boolean,
 	}
 
-	let {children, element = $bindable<HTMLElement | null>(null), pointer = false, onclick = undefined, column = false, reverse = false, center = false, wrap = false, shrink = false, inline = false, fit = false, fullWidth = false, fullHeight = false, grow = false, ...p }: FlexProps = $props();
+	let {children, element = $bindable<HTMLElement | null>(null), pointer = false, onclick = undefined, column = false, reverse = false, center = false, wrap = false, shrink = false, inline = false, fit = false, fullWidth = false, fullHeight = false, grow = false, absolute = false, relative = false, ...p }: FlexProps = $props();
 </script>
 
 <svelte:element
@@ -34,6 +36,8 @@
   pointer && "cursor-pointer",
   wrap ? "flex-wrap" : 'flex-nowrap',
   inline && "inline-flex",
+  absolute && "absolute",
+  relative && "relative",
   shrink && "shrink-0",
   fullWidth && "w-full",
   fullHeight && "h-full",

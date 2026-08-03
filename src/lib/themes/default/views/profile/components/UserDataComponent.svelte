@@ -10,7 +10,7 @@
 		userProfile: UserProfileParser;
 	}
 
-	let { userProfile = null }: UserDataComponentProps = $props();
+	let { userProfile }: UserDataComponentProps = $props();
 	let requestSent = $derived(userProfile?.requestSent);
 	let isOwnProfile = $derived(userProfile?.id === GetSessionDataManager().userId);
 	let canSendRequest = $derived(!requestSent && (!isOwnProfile && !userProfile.isMyFriend && !userProfile.requestSent));

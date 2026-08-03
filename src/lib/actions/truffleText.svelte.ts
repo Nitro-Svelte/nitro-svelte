@@ -74,17 +74,22 @@ function renderTextOnCanvas(
 	const cw = Math.max(1, Math.ceil(layout.width || layout.textWidth || 1))
 	const ch = Math.max(1, Math.ceil(layout.height || layout.textHeight || 1))
 
+	const dpr = typeof window !== 'undefined' ? Math.max(1, window.devicePixelRatio || 1) : 1
 	const canvas = document.createElement('canvas')
-	canvas.width = cw
-	canvas.height = ch
+	canvas.width = cw * dpr
+	canvas.height = ch * dpr
 	canvas.style.width = `${cw}px`
 	canvas.style.height = `${ch}px`
 	canvas.setAttribute('aria-hidden', 'true')
 
 	const ctx = canvas.getContext('2d')
 	if (!ctx) return null
+	ctx.save()
+	ctx.scale(dpr, dpr)
+	ctx.imageSmoothingEnabled = false
 
 	truffle.drawText(ctx, text, { x: 0, y: 0, style: baseStyle })
+	ctx.restore()
 	return canvas
 }
 
